@@ -64,15 +64,16 @@ export default async function DocumentTypePage({
 
   const label = type.replace(/-/g, " ").toUpperCase();
 
+  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "https://sathi.dhruvboghani.com";
   const jsonLd = {
     "@context": "https://schema.org",
     "@graph": [
       {
         "@type": "BreadcrumbList",
         itemListElement: [
-          { "@type": "ListItem", position: 1, name: "Home", item: `https://sathi.in/${locale}` },
-          { "@type": "ListItem", position: 2, name: "Documents", item: `https://sathi.in/${locale}/documents` },
-          { "@type": "ListItem", position: 3, name: label, item: `https://sathi.in/${locale}/documents/${type}` },
+          { "@type": "ListItem", position: 1, name: "Home", item: `${siteUrl}/${locale}` },
+          { "@type": "ListItem", position: 2, name: "Documents", item: `${siteUrl}/${locale}/documents` },
+          { "@type": "ListItem", position: 3, name: label, item: `${siteUrl}/${locale}/documents/${type}` },
         ],
       },
       {

@@ -7,7 +7,7 @@ import { getDocumentTemplates } from "@/lib/documents/queries";
 export const revalidate = 3600;
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const base = process.env.NEXT_PUBLIC_SITE_URL ?? "https://sathi.in";
+  const base = process.env.SITE_URL ?? process.env.NEXT_PUBLIC_SITE_URL ?? "https://sathi.dhruvboghani.com";
   const now = new Date();
   const entries: MetadataRoute.Sitemap = [];
 

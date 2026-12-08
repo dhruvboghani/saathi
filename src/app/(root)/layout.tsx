@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import "../globals.css";
 import { getFontVariables } from "@/lib/fonts";
+import { isLocale, DEFAULT_LOCALE } from "@/i18n";
 import { SpeculationRules } from "@/components/SpeculationRules";
 import { CustomCursor } from "@/components/CustomCursor";
 
@@ -9,7 +10,10 @@ export const viewport: Viewport = {
   viewportFit: "cover",
 };
 
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "https://sathi.in";
+const siteUrl =
+  process.env.SITE_URL ??
+  process.env.NEXT_PUBLIC_SITE_URL ??
+  "https://sathi.dhruvboghani.com";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
@@ -59,8 +63,10 @@ export default function RootGroupLayout({
 }: {
   children: React.ReactNode;
 }) {
+  const envLocale = process.env.DEFAULT_LOCALE ?? process.env.NEXT_PUBLIC_DEFAULT_LOCALE ?? "";
+  const locale = isLocale(envLocale) ? envLocale : DEFAULT_LOCALE;
   return (
-    <html lang="en" className={getFontVariables("en")}>
+    <html lang={locale} className={getFontVariables(locale)}>
       <body className="min-h-screen flex flex-col antialiased">
         {children}
         <CustomCursor />

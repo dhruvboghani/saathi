@@ -48,7 +48,7 @@ export async function HomeView({ locale, dict }: HomeViewProps) {
     occupations: s.rule?.occupations ?? [],
   }));
 
-  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "https://sathi.in";
+  const siteUrl = process.env.SITE_URL ?? process.env.NEXT_PUBLIC_SITE_URL ?? "https://sathi.dhruvboghani.com";
   const jsonLd = {
     "@context": "https://schema.org",
     "@graph": [

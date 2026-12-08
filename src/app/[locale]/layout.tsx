@@ -18,7 +18,7 @@ export function generateStaticParams() {
 }
 
 
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "https://sathi.in";
+const siteUrl = process.env.SITE_URL ?? process.env.NEXT_PUBLIC_SITE_URL ?? "https://sathi.dhruvboghani.com";
 
 export async function generateMetadata({
   params,

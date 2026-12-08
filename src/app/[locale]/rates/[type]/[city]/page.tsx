@@ -114,22 +114,23 @@ export default async function CityRatePage({
     },
   ];
 
+  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "https://sathi.dhruvboghani.com";
   const jsonLd = {
     "@context": "https://schema.org",
     "@graph": [
       {
         "@type": "BreadcrumbList",
         itemListElement: [
-          { "@type": "ListItem", position: 1, name: "Home", item: `https://sathi.in/${locale}` },
-          { "@type": "ListItem", position: 2, name: "Rates", item: `https://sathi.in/${locale}/rates` },
-          { "@type": "ListItem", position: 3, name: `${detail.city.name} ${label}`, item: `https://sathi.in/${locale}/rates/${type}/${city}` },
+          { "@type": "ListItem", position: 1, name: "Home", item: `${siteUrl}/${locale}` },
+          { "@type": "ListItem", position: 2, name: "Rates", item: `${siteUrl}/${locale}/rates` },
+          { "@type": "ListItem", position: 3, name: `${detail.city.name} ${label}`, item: `${siteUrl}/${locale}/rates/${type}/${city}` },
         ],
       },
       {
         "@type": "Dataset",
         name: `${detail.city.name} ${label} Daily Rate History`,
         description: `30-day daily ${label.toLowerCase()} prices in ${detail.city.name}, India.`,
-        url: `https://sathi.in/${locale}/rates/${type}/${city}`,
+        url: `${siteUrl}/${locale}/rates/${type}/${city}`,
         dateModified: detail.fetchedAt,
       },
       {

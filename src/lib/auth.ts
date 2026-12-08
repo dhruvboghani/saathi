@@ -15,6 +15,7 @@ export interface AppUser {
 function getSecret(): string {
   return (
     process.env.AUTH_SECRET ??
+    process.env.SUPABASE_PUBLISHABLE_KEY ??
     process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY ??
     "sathi-dev-secret"
   );

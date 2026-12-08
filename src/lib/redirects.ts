@@ -58,8 +58,8 @@ export function buildRedirectRules(): RedirectRule[] {
   // www -> apex canonical host
   rules.push({
     source: "/:path*",
-    has: [{ type: "host", value: "www.sathi.in" }],
-    destination: "https://sathi.in/:path*",
+    has: [{ type: "host", value: "www.sathi.dhruvboghani.com" }],
+    destination: "https://sathi.dhruvboghani.com/:path*",
     permanent: true,
   });
 
@@ -67,7 +67,7 @@ export function buildRedirectRules(): RedirectRule[] {
   rules.push({
     source: "/:path*",
     has: [{ type: "header", key: "x-forwarded-proto", value: "http" }],
-    destination: "https://sathi.in/:path*",
+    destination: "https://sathi.dhruvboghani.com/:path*",
     permanent: true,
   });
 

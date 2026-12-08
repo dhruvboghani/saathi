@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 
 export async function GET() {
-  const site = process.env.NEXT_PUBLIC_SITE_URL ?? "https://sathi.in";
+  const site = process.env.SITE_URL ?? process.env.NEXT_PUBLIC_SITE_URL ?? "https://sathi.dhruvboghani.com";
   const body = `# Sathi
 
 > Sathi is a fast public-utility hub for Indian citizens in English, Gujarati, and Hindi. It provides daily city rates (gold, silver, petrol, diesel, CNG), deterministic government scheme eligibility checks, and citizen document drafting (RTI, rent agreements, consumer complaints, affidavits).

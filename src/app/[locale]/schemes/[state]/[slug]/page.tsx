@@ -75,15 +75,16 @@ export default async function SchemeDetailPage({
     { day: "numeric", month: "long", year: "numeric" }
   );
 
+  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "https://sathi.dhruvboghani.com";
   const jsonLd = {
     "@context": "https://schema.org",
     "@graph": [
       {
         "@type": "BreadcrumbList",
         itemListElement: [
-          { "@type": "ListItem", position: 1, name: "Home", item: `https://sathi.in/${locale}` },
-          { "@type": "ListItem", position: 2, name: "Schemes", item: `https://sathi.in/${locale}/schemes` },
-          { "@type": "ListItem", position: 3, name: title, item: `https://sathi.in/${locale}/schemes/${state}/${slug}` },
+          { "@type": "ListItem", position: 1, name: "Home", item: `${siteUrl}/${locale}` },
+          { "@type": "ListItem", position: 2, name: "Schemes", item: `${siteUrl}/${locale}/schemes` },
+          { "@type": "ListItem", position: 3, name: title, item: `${siteUrl}/${locale}/schemes/${state}/${slug}` },
         ],
       },
       {
