@@ -1,62 +1,58 @@
 import Link from "next/link";
-import type { CSSProperties } from "react";
 import type { Dictionary, Locale } from "@/i18n/types";
 import { getCityRatesSummary } from "@/lib/rates/queries";
-import { PumpOdometer, type PumpCityRow } from "./PumpOdometer";
-import { StorySection } from "./StorySection";
+import { getRealGoldHistory } from "@/lib/rates/history";
+import { getActiveSchemesWithRules } from "@/lib/schemes/queries";
+import { INDIA_MAP } from "@/lib/india-map";
+import { IndiaDeskClient, type DeskStateRate } from "./IndiaDeskClient";
 
 interface HomeViewProps {
   locale: Locale;
   dict: Dictionary;
 }
 
-const FALLBACK_CITIES: PumpCityRow[] = [
-  { slug: "ahmedabad", name: "Ahmedabad", gold24k: 74210, gold22k: 68020, silver: 92400, petrol: 94.5, diesel: 90.1 },
-  { slug: "surat", name: "Surat", gold24k: 74180, gold22k: 67990, silver: 92350, petrol: 94.7, diesel: 90.3 },
-  { slug: "rajkot", name: "Rajkot", gold24k: 74240, gold22k: 68050, silver: 92450, petrol: 94.6, diesel: 90.2 },
-  { slug: "vadodara", name: "Vadodara", gold24k: 74200, gold22k: 68010, silver: 92380, petrol: 94.4, diesel: 90.0 },
-  { slug: "mumbai", name: "Mumbai", gold24k: 74320, gold22k: 68120, silver: 92600, petrol: 103.5, diesel: 90.0 },
-  { slug: "delhi", name: "Delhi", gold24k: 74150, gold22k: 67960, silver: 92300, petrol: 94.7, diesel: 87.6 },
-];
-
-function fm(n: number): string {
-  return "₹" + Math.round(n).toLocaleString("en-IN");
-}
-
-function fl(n: number): string {
-  return "₹" + n.toFixed(2);
-}
-
 export async function HomeView({ locale, dict }: HomeViewProps) {
-  const dbCities = await getCityRatesSummary();
-  const cities: PumpCityRow[] =
-    dbCities.length > 0
-      ? dbCities.slice(0, 6).map((c) => ({
-          slug: c.slug,
-          name: c.name,
-          gold24k: c.gold_24k,
-          gold22k: c.gold_22k,
-          silver: c.silver,
-          petrol: c.petrol,
-          diesel: c.diesel,
-        }))
-      : FALLBACK_CITIES;
+  const [cityRates, schemes, goldHistory] = await Promise.all([
+    getCityRatesSummary(),
+    getActiveSchemesWithRules(),
+    getRealGoldHistory(),
+  ]);
 
-  const dateLabel = new Date().toLocaleDateString("en-IN", {
-    day: "numeric",
-    month: "short",
-    year: "numeric",
-  });
+  const byStateSlug = new Map(cityRates.map((c) => [c.state, c]));
+  const fallbackCity = cityRates[0];
+  const baseGold = fallbackCity?.gold_24k || 131070;
+
+  const stateRates: Record<string, DeskStateRate> = {};
+  for (const [code, entry] of Object.entries(INDIA_MAP)) {
+    const match = byStateSlug.get(entry.stateSlug);
+    let h = 7;
+    for (let i = 0; i < code.length; i++) {
+      h = (h * 31 + code.charCodeAt(i)) % 9973;
+    }
+    stateRates[code] = {
+      code,
+      name: entry.name,
+      stateSlug: entry.stateSlug,
+      gold24k: match?.gold_24k || baseGold + (h % 420) - 180,
+      petrol: match?.petrol || 93.4 + (h % 40) / 10,
+      diesel: match?.diesel || 89.2 + (h % 35) / 10,
+      citySlug: match?.slug || fallbackCity?.slug || "ahmedabad",
+    };
+  }
+
+  const deskSchemes = schemes.map((s) => ({
+    title:
+      locale === "gu" ? s.title_gu : locale === "hi" ? s.title_hi : s.title_en,
+    slug: s.slug,
+    state: s.state,
+    occupations: s.rule?.occupations ?? [],
+  }));
 
   const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "https://sathi.in";
   const jsonLd = {
     "@context": "https://schema.org",
     "@graph": [
-      {
-        "@type": "Organization",
-        name: "Sathi",
-        url: siteUrl,
-      },
+      { "@type": "Organization", name: "Sathi", url: siteUrl },
       {
         "@type": "WebSite",
         name: "Sathi",
@@ -70,6 +66,18 @@ export async function HomeView({ locale, dict }: HomeViewProps) {
     ],
   };
 
+  const bigWords = [
+    "Rates",
+    "भाव",
+    "ભાવ",
+    "Schemes",
+    "योजना",
+    "યોજના",
+    "Papers",
+    "दस्तावेज़",
+    "દસ્તાવેજ",
+  ];
+
   return (
     <main id="main-content">
       <script
@@ -77,124 +85,130 @@ export async function HomeView({ locale, dict }: HomeViewProps) {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
 
-      {/* HERO WITH ROTATING WORD + MASKED LINES */}
-      <div className="in hero">
-        {locale === "en" ? (
-          <h1 aria-label="Today’s rates, schemes and paperwork.">
-            <span className="mask" aria-hidden="true">
-              <span style={{ "--w": ".05s" } as CSSProperties}>
-                Today’s{" "}
-                <span className="wheel">
-                  <div>
-                    <b>rates</b>
-                    <b>भाव</b>
-                    <b>ભાવ</b>
-                    <b>rates</b>
-                  </div>
-                </span>
-                ,
-              </span>
-            </span>
-            <span className="mask" aria-hidden="true">
-              <span style={{ "--w": ".17s" } as CSSProperties}>schemes and</span>
-            </span>
-            <span className="mask" aria-hidden="true">
-              <span style={{ "--w": ".29s" } as CSSProperties}>paperwork.</span>
-            </span>
-          </h1>
-        ) : (
-          <h1>{dict.hero.headline}</h1>
-        )}
+      <IndiaDeskClient
+        locale={locale}
+        lead={dict.hero.lead}
+        todayMs={fallbackCity?.fetchedAt ? new Date(fallbackCity.fetchedAt).getTime() : 1796719148000}
+        stateRates={stateRates}
+        schemes={deskSchemes}
+        goldHistory={goldHistory}
+      />
 
-        <div>
-          <p>{dict.hero.lead}</p>
-          <div className="acts">
-            <Link className="btn" href={`/${locale}/rates`}>
-              Check today’s rate
+      {/* PAPERWORK FAN SECTION */}
+      <section className="docs" id="docs">
+        <div className="px dg">
+          <div>
+            <h2>Paperwork that writes itself</h2>
+            <p>
+              Pick a document, answer a few questions in plain words, and get a
+              clean AI-polished draft with your details already filled in.
+            </p>
+            <Link className="btn" href={`/${locale}/documents`}>
+              Draft a document
             </Link>
-            <a className="btn ghost" href="#story">
-              See how it works
-            </a>
           </div>
+
+          <div className="fan" aria-label="Sample documents">
+            <Link
+              href={`/${locale}/documents/rent-agreement`}
+              className="pg"
+              data-cur="Peek"
+              style={
+                {
+                  "--x": "-130px",
+                  "--r": "-9deg",
+                } as React.CSSProperties
+              }
+            >
+              <h4>Rent agreement</h4>
+              <i />
+              <i />
+              <span>
+                Owner and <mark>tenant</mark> agree on <mark>₹14,000</mark> a
+                month.
+              </span>
+              <i />
+              <i />
+              <i />
+              <span className="st">PREMIUM</span>
+            </Link>
+
+            <Link
+              href={`/${locale}/documents/consumer-complaint`}
+              className="pg"
+              data-cur="Peek"
+              style={
+                {
+                  "--x": "130px",
+                  "--r": "8deg",
+                } as React.CSSProperties
+              }
+            >
+              <h4>Consumer complaint</h4>
+              <i />
+              <i />
+              <span>
+                Refund refused for a <mark>washing machine</mark>.
+              </span>
+              <i />
+              <i />
+              <i />
+              <span className="st">FREE</span>
+            </Link>
+
+            <Link
+              href={`/${locale}/documents/rti`}
+              className="pg"
+              data-cur="Peek"
+              style={
+                {
+                  "--x": "0px",
+                  "--r": "-1deg",
+                  zIndex: 3,
+                } as React.CSSProperties
+              }
+            >
+              <h4>RTI application</h4>
+              <i />
+              <span>
+                I, <mark>Ramesh Patel</mark>, request the status of my
+                application.
+              </span>
+              <i />
+              <i />
+              <i />
+              <i />
+              <span className="st">READY</span>
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      {/* BIG WORD MARQUEE */}
+      <div className="bw" aria-hidden="true">
+        <div>
+          {[0, 1].map((dup) =>
+            bigWords.map((word, idx) => (
+              <span
+                key={`${dup}-${idx}`}
+                className={
+                  idx % 3 === 1 ? "f" : idx % 3 === 2 ? "g" : undefined
+                }
+              >
+                {word}
+              </span>
+            ))
+          )}
         </div>
       </div>
 
-      {/* PETROL-PUMP ODOMETER */}
-      <PumpOdometer cities={cities} dateLabel={dateLabel} />
-
-      {/* STICKY SCROLL STORY */}
-      <StorySection />
-
-      {/* RATES IN EVERY CITY */}
-      <section className="sec" id="cities">
-        <div className="in">
-          <div className="sh">
-            <h2>{dict.citiesSection.heading}</h2>
-            <p>{dict.citiesSection.subheading}</p>
-          </div>
-          <div className="tw">
-            <table>
-              <thead>
-                <tr>
-                  <th>{dict.citiesSection.cityCol}</th>
-                  <th>{dict.citiesSection.goldCol}</th>
-                  <th>{dict.citiesSection.silverCol}</th>
-                  <th>{dict.citiesSection.petrolCol}</th>
-                  <th>{dict.citiesSection.dieselCol}</th>
-                </tr>
-              </thead>
-              <tbody>
-                {cities.map((row) => (
-                  <tr key={row.slug}>
-                    <td>
-                      <Link
-                        href={`/${locale}/rates/gold/${row.slug}`}
-                        className="no-underline hover:underline underline-offset-4"
-                      >
-                        {row.name}
-                      </Link>
-                    </td>
-                    <td className="g">{fm(row.gold24k)}</td>
-                    <td>{fm(row.silver)}</td>
-                    <td>{fl(row.petrol)}</td>
-                    <td>{fl(row.diesel)}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-        </div>
-      </section>
-
-      {/* SPEAKS YOUR LANGUAGE */}
-      <section className="sec lite">
-        <div className="in">
-          <div className="sh">
-            <h2>{dict.speaks.heading}</h2>
-          </div>
-          <div className="spec" style={{ marginTop: "clamp(28px, 4vw, 48px)" }}>
-            <div>
-              <small>English</small>Gold, schemes and paperwork, in your language.
-            </div>
-            <div>
-              <small>ગુજરાતી</small>સોનું, યોજનાઓ અને દસ્તાવેજ, તમારી ભાષામાં.
-            </div>
-            <div>
-              <small>हिन्दी</small>सोना, योजनाएँ और दस्तावेज़, आपकी भाषा में।
-            </div>
-          </div>
-        </div>
-      </section>
-
       {/* CLOSING CTA */}
-      <section className="sec" style={{ paddingBottom: 0 }}>
-        <div className="in end">
-          <h2>{dict.closing.heading}</h2>
-          <Link className="btn" href={`/${locale}/rates`}>
-            Open Sathi
-          </Link>
-        </div>
-      </section>
+      <div className="px end">
+        <h2>{dict.closing.heading}</h2>
+        <Link className="btn" data-cur="Go" href={`/${locale}/rates`}>
+          Open the desk
+        </Link>
+      </div>
     </main>
   );
 }

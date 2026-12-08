@@ -1,6 +1,7 @@
 import { unstable_cache } from "next/cache";
 import { createPublicClient } from "@/lib/supabase/server";
 import { AiRatesProvider, type ProviderRateInput } from "@/lib/rates/provider";
+import { getRealGoldHistory } from "@/lib/rates/history";
 import type { CityRow, RateDailyRow, RateType, SchemeRow } from "@/lib/supabase/types";
 
 export const URL_RATE_TYPES = ["gold", "silver", "petrol", "diesel", "cng"] as const;
@@ -151,6 +152,7 @@ export async function getCityRateDetail(
     { data: nearby },
     { data: schemes },
     aiRates,
+    realGoldHist,
   ] = await Promise.all([
     sb
       .from("rates")
@@ -181,6 +183,7 @@ export async function getCityRateDetail(
       .eq("status", "active")
       .limit(4),
     getCachedAiRates(),
+    urlType === "gold" ? getRealGoldHistory() : Promise.resolve([]),
   ]);
 
   const latest = latestRates?.[0];
@@ -202,21 +205,39 @@ export async function getCityRateDetail(
       ? Number(latest.value)
       : (rawHistRows.at(-1)?.close ?? 0);
 
-  // Keep 30-day history & previous day aligned with live spot/AI value
+  // Use real 30-day market history for gold when available
   const lastHistClose = rawHistRows.at(-1)?.close ?? 0;
-  const histRows =
-    lastHistClose > 0 && Math.abs(latestValue - lastHistClose) / lastHistClose > 0.08
-      ? rawHistRows.map((h) => {
-          const factor = latestValue / lastHistClose;
-          return {
-            ...h,
-            open: Math.round(h.open * factor * 100) / 100,
-            high: Math.round(h.high * factor * 100) / 100,
-            low: Math.round(h.low * factor * 100) / 100,
-            close: Math.round(h.close * factor * 100) / 100,
-          };
-        })
-      : rawHistRows;
+  let histRows: RateDailyRow[];
+  if (urlType === "gold" && realGoldHist.length >= 30) {
+    const slice = realGoldHist.slice(-30);
+    const offset = latestValue - slice[slice.length - 1]!.close;
+    histRows = slice.map((pt) => {
+      const val = Math.round(pt.close + offset);
+      return {
+        city_id: city.id,
+        type: dbType,
+        date: pt.date,
+        open: val,
+        high: val,
+        low: val,
+        close: val,
+      };
+    });
+  } else {
+    histRows =
+      lastHistClose > 0 && Math.abs(latestValue - lastHistClose) / lastHistClose > 0.08
+        ? rawHistRows.map((h) => {
+            const factor = latestValue / lastHistClose;
+            return {
+              ...h,
+              open: Math.round(h.open * factor * 100) / 100,
+              high: Math.round(h.high * factor * 100) / 100,
+              low: Math.round(h.low * factor * 100) / 100,
+              close: Math.round(h.close * factor * 100) / 100,
+            };
+          })
+        : rawHistRows;
+  }
 
   const previousValue =
     histRows.length >= 2

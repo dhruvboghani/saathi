@@ -42,11 +42,7 @@ export function Header({ locale, dict, currentPath = "" }: HeaderProps) {
       </nav>
 
       <div className="right">
-        <div
-          className="lang"
-          role="group"
-          aria-label={dict.nav.languageLabel}
-        >
+        <div className="lang" role="group" aria-label={dict.nav.languageLabel}>
           {(["en", "gu", "hi"] as const).map((loc) => (
             <Link
               key={loc}
@@ -58,9 +54,6 @@ export function Header({ locale, dict, currentPath = "" }: HeaderProps) {
             </Link>
           ))}
         </div>
-        <a className="btn" href="#console">
-          {dict.nav.openSathi}
-        </a>
       </div>
     </header>
   );

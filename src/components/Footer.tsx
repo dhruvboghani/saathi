@@ -17,25 +17,19 @@ export function Footer({ locale, dict }: FooterProps) {
   ];
 
   return (
-    <>
-      <div className="wm" aria-hidden="true">
-        {dict.meta.siteName}
-        <b>.</b>
+    <footer className="site-footer">
+      <div>{dict.footer.note}</div>
+      <div className="flex flex-wrap gap-x-5 gap-y-2 items-center">
+        {links.map((item) => (
+          <Link
+            key={item.href}
+            href={item.href}
+            className="hover:underline underline-offset-4"
+          >
+            {item.label}
+          </Link>
+        ))}
       </div>
-      <footer className="site-footer">
-        <div>{dict.footer.note}</div>
-        <div className="flex flex-wrap gap-x-5 gap-y-2 items-center">
-          {links.map((item) => (
-            <Link
-              key={item.href}
-              href={item.href}
-              className="hover:underline underline-offset-4"
-            >
-              {item.label}
-            </Link>
-          ))}
-        </div>
-      </footer>
-    </>
+    </footer>
   );
 }
