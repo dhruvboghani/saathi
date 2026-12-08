@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Sathi – Rates, schemes and paperwork, sorted</title>
+<meta name="claude:search" content="Second homepage concept for Sathi, an Indian citizen hub. A graphite page with a full-width interactive console in the hero that switches between live-style gold and fuel rates with a converter, a government scheme finder, and a document drafter with live preview. Graphite, bone and ignition orange.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,500..900&family=Hind+Vadodara:wght@400;500;600&family=Noto+Sans+Gujarati:wght@700;800&family=Noto+Sans+Devanagari:wght@700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--g:#1F2226;--g2:#2B2F35;--b:#EDE8DD;--b2:#DDD7C9;--bd:#B4AFA3;--o:#FF5A1F;--od:#C73A05;--ok:#2E7D4F;--px:clamp(20px,5vw,72px);--ld:rgba(237,232,221,.16);--ll:rgba(31,34,38,.16)}
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;overflow-x:clip;background:var(--g);color:var(--b);font:400 17px/1.6 "Hind Vadodara","Noto Sans Gujarati","Noto Sans Devanagari",system-ui,sans-serif}
+h1,h2,h3,.disp{font-family:"Archivo","Noto Sans Gujarati","Noto Sans Devanagari",system-ui,sans-serif;font-stretch:118%;font-weight:800;line-height:1;letter-spacing:-.02em;margin:0}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--o);outline-offset:2px}
+.in{padding-inline:var(--px)}
+.bar{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;padding:18px var(--px)}
+.logo{font:800 26px "Archivo",sans-serif;font-stretch:125%;text-decoration:none;letter-spacing:-.03em}
+.logo b{color:var(--o)}
+nav{display:flex;gap:30px;flex-wrap:wrap;color:var(--bd)}
+nav a{text-decoration:none;font-weight:500}
+nav a:hover{color:var(--b)}
+.right{display:flex;align-items:center;gap:18px}
+.lang button{border:0;background:none;color:var(--bd);font:inherit;font-size:15px;padding:2px 6px;cursor:pointer}
+.lang button[aria-pressed="true"]{color:var(--b);font-weight:600;text-decoration:underline;text-decoration-color:var(--o);text-underline-offset:6px;text-decoration-thickness:2px}
+.btn{border:0;border-radius:6px;background:var(--o);color:var(--g);font:600 16px "Hind Vadodara",sans-serif;padding:11px 22px;cursor:pointer;text-decoration:none;display:inline-block}
+.btn:hover{background:#FF7A47}
+.btn.ghost{background:none;color:var(--b);box-shadow:inset 0 0 0 1.5px var(--ld)}
+.btn.ghost:hover{box-shadow:inset 0 0 0 1.5px var(--b)}
+.top{background-image:linear-gradient(var(--ld) 1px,transparent 1px),linear-gradient(90deg,var(--ld) 1px,transparent 1px);background-size:72px 72px;background-position:-1px -1px}
+.top-fade{background:linear-gradient(transparent,var(--g) 92%)}
+.hero{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(24px,5vw,80px);align-items:end;padding-block:clamp(44px,7vw,100px) clamp(32px,4vw,56px)}
+.hero h1{font-size:clamp(42px,7.4vw,118px)}
+.hero p{margin:0 0 22px;color:var(--bd);font-size:19px;max-width:40ch}
+.hero .acts{display:flex;gap:12px;flex-wrap:wrap}
+.con{background:var(--b);color:var(--g);border-radius:12px;margin-bottom:clamp(56px,8vw,112px);box-shadow:0 50px 90px -50px #000;overflow:hidden}
+.tabs{display:flex;border-bottom:1px solid var(--ll);overflow-x:auto}
+.tabs button{flex:1 1 0;min-width:120px;border:0;background:none;color:#6B6D70;font:700 16px "Archivo",sans-serif;font-stretch:112%;padding:18px 28px;cursor:pointer;border-bottom:3px solid transparent;margin-bottom:-1px;white-space:nowrap}
+.tabs button[aria-selected="true"]{color:var(--g);border-bottom-color:var(--o)}
+.pn{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0}
+.pn[hidden]{display:none}
+.pl,.pr{padding:clamp(22px,3vw,40px)}
+.pr{border-left:1px solid var(--ll);background:#E6E0D3}
+select,input{font:500 18px "Hind Vadodara",sans-serif;color:var(--g)}
+.sel{background:none;border:0;border-bottom:2px solid var(--g);padding:2px 22px 2px 0;font:800 24px "Archivo",sans-serif;font-stretch:112%;cursor:pointer;border-radius:0}
+.lab{color:#6B6D70;font-size:15px;margin:0}
+.big{font:800 clamp(56px,8.4vw,128px)/1 "Archivo",sans-serif;font-stretch:118%;letter-spacing:-.04em;margin:14px 0 6px;font-variant-numeric:tabular-nums}
+.chg{font-weight:600;color:var(--ok)}
+.sp{display:block;width:100%;height:96px;margin-top:20px}
+.rw{display:flex;justify-content:space-between;align-items:baseline;padding:14px 0;border-bottom:1px solid var(--ll)}
+.rw span{color:#55575A}
+.rw b{font:800 24px "Archivo",sans-serif;font-stretch:112%;font-variant-numeric:tabular-nums}
+.cv{margin-top:24px;background:var(--g);color:var(--b);border-radius:10px;padding:18px 20px}
+.cv .row{display:flex;gap:10px;margin-top:8px}
+.cv input,.cv select,.fld input,.fld select{background:#fff;color:var(--g);border:0;border-radius:6px;padding:10px 12px;min-width:0;width:100%}
+.cv .o{font:800 30px "Archivo",sans-serif;font-stretch:112%;color:var(--o);margin-top:12px}
+.fld{margin-bottom:16px}.fld label{display:block;font-size:15px;color:#55575A;margin-bottom:4px;font-weight:500}
+.fld input,.fld select{border:1px solid var(--ll)}
+.hit{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 16px;padding:14px 0;border-bottom:1px solid var(--ll)}
+.hit h3{font-size:19px;font-stretch:108%}
+.hit p{grid-column:1;margin:0;color:#55575A;font-size:15px}
+.hit i{grid-row:1/3;grid-column:2;align-self:center;font-style:normal;font-weight:600;font-size:13px;background:var(--g);color:var(--b);border-radius:4px;padding:3px 10px}
+.cnt{margin:14px 0 0;color:#55575A;font-size:15px}
+.dl button{display:flex;justify-content:space-between;width:100%;text-align:left;border:1.5px solid var(--ll);background:#fff;color:var(--g);border-radius:8px;font:700 18px "Archivo",sans-serif;font-stretch:108%;padding:14px 16px;margin-bottom:8px;cursor:pointer}
+.dl button[aria-pressed="true"]{background:var(--g);color:var(--b);border-color:var(--g)}
+.dl small{font:600 13px "Hind Vadodara",sans-serif;color:var(--od)}
+.dl button[aria-pressed="true"] small{color:var(--o)}
+.sheet{background:#fff;border-radius:4px;padding:32px 32px 28px 58px;position:relative;font:400 16.5px/2 Georgia,"Noto Serif Gujarati",serif;box-shadow:0 30px 50px -34px rgba(31,34,38,.55)}
+.sheet::before{content:"";position:absolute;left:40px;top:0;bottom:0;border-left:1.5px solid #F0B096}
+.sheet h3{font:800 20px/1.2 "Archivo",sans-serif;font-stretch:112%;margin-bottom:8px}
+.sheet mark{background:linear-gradient(transparent 56%,#FFC3A5 56%);color:var(--g)}
+.sheet .sg{margin-top:10px;color:#6B6D70;font:14.5px "Hind Vadodara",sans-serif}
+section{padding-block:clamp(64px,9vw,128px)}
+.sh h2{font-size:clamp(32px,5vw,72px);max-width:16ch}
+.sh p{margin:18px 0 0;color:var(--bd);max-width:48ch;font-size:18px}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:clamp(36px,5vw,64px);border-top:1px solid var(--ld)}
+.three>div{padding:30px 28px 10px 0}
+.three>div+div{padding-left:28px;border-left:1px solid var(--ld)}
+.three h3{font-size:24px;font-stretch:110%;margin-bottom:10px;line-height:1.15}
+.three p{margin:0;color:var(--bd)}
+.lite{background:var(--b);color:var(--g)}
+.lite .sh p{color:#55575A}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,3vw,48px);margin-top:clamp(36px,5vw,64px)}
+.steps>div{border-top:3px solid var(--g);padding-top:20px}
+.steps .n{font:800 64px/1 "Archivo",sans-serif;font-stretch:125%;color:var(--od);margin-bottom:12px}
+.steps h3{font-size:24px;font-stretch:110%;margin-bottom:8px;line-height:1.15}
+.steps p{margin:0;color:#55575A}
+.tw{overflow-x:auto;margin-top:clamp(32px,4vw,56px)}
+table{width:100%;border-collapse:collapse;min-width:640px}
+th,td{text-align:right;padding:18px 0;border-bottom:1px solid var(--ld)}
+th{font-weight:500;color:var(--bd);font-size:15px}
+th:first-child,td:first-child{text-align:left}
+td{font-size:20px;font-variant-numeric:tabular-nums}
+td:first-child{font:800 24px "Archivo",sans-serif;font-stretch:112%}
+td.g{color:var(--o);font-weight:600}
+.spec div{padding:26px 0;border-top:1px solid var(--ll);font:800 clamp(28px,4.6vw,64px)/1.15 "Archivo","Noto Sans Gujarati","Noto Sans Devanagari",sans-serif;font-stretch:112%;letter-spacing:-.02em}
+.spec div:last-child{border-bottom:1px solid var(--ll)}
+.spec small{display:block;font:500 15px "Hind Vadodara",sans-serif;color:#6B6D70;letter-spacing:0;margin-bottom:4px}
+.end{display:flex;justify-content:space-between;align-items:end;gap:30px;flex-wrap:wrap}
+.end h2{font-size:clamp(38px,7vw,104px);max-width:12ch}
+.end .btn{font-size:19px;padding:16px 34px}
+footer{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;padding:30px var(--px);border-top:1px solid var(--ld);color:var(--bd);font-size:15px}
+footer strong{font:800 20px "Archivo",sans-serif;font-stretch:125%;color:var(--b)}
+@media (max-width:900px){.tabs button{min-width:0;padding:18px 10px;font-size:15px}.hero,.pn,.three,.steps{grid-template-columns:minmax(0,1fr)}.pr{border-left:0;border-top:1px solid var(--ll)}.three>div+div{padding-left:0;border-left:0;border-top:1px solid var(--ld)}.three>div{padding:26px 0}.right .btn{display:none}}
+@media (prefers-reduced-motion:no-preference){.pn:not([hidden]){animation:in .35s ease-out}@keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}}
+</style>
+</head>
+<body>
+<div class="top"><div class="top-fade">
+<div class="bar">
+  <a class="logo" href="#">sathi<b>.</b></a>
+  <nav aria-label="Main"><a href="#console">Rates</a><a href="#console">Schemes</a><a href="#console">Documents</a><a href="#cities">Cities</a></nav>
+  <div class="right"><div class="lang" role="group" aria-label="Language"><button aria-pressed="true" data-l="en">English</button><button aria-pressed="false" data-l="gu">ગુજરાતી</button><button aria-pressed="false" data-l="hi">हिन्दी</button></div><a class="btn" href="#console">Open Sathi</a></div>
+</div>
+<div class="in hero">
+  <h1 id="h1">Rates, schemes and paperwork. Sorted.</h1>
+  <div><p id="lead">Check today’s gold and fuel rates, find the schemes you qualify for, and draft the document you need. Free, in your language.</p><div class="acts"><a class="btn" href="#console">Try it now</a><a class="btn ghost" href="#how">How it works</a></div></div>
+</div>
+<div class="in" id="console">
+<div class="con">
+  <div class="tabs" role="tablist" aria-label="Tools">
+    <button role="tab" id="t0" aria-selected="true" aria-controls="p0">Rates</button>
+    <button role="tab" id="t1" aria-selected="false" aria-controls="p1">Schemes</button>
+    <button role="tab" id="t2" aria-selected="false" aria-controls="p2">Documents</button>
+  </div>
+  <div class="pn" id="p0" role="tabpanel" aria-labelledby="t0">
+    <div class="pl">
+      <select class="sel" id="city" aria-label="City"></select>
+      <p class="lab" style="margin-top:14px">Gold 24K, per 10 g <span id="dt"></span></p>
+      <div class="big" id="g24">–</div>
+      <div class="chg" id="chg">▲ ₹180 today</div>
+      <svg class="sp" viewBox="0 0 400 96" preserveAspectRatio="none" aria-hidden="true"><path id="sa" fill="rgba(255,90,31,.14)"/><path id="sl" fill="none" stroke="#FF5A1F" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/></svg>
+      <p class="lab">Last 30 days. Sample figures for the design.</p>
+    </div>
+    <div class="pr">
+      <div class="rw"><span>Gold 22K, 10 g</span><b id="g22">–</b></div>
+      <div class="rw"><span>Silver, 1 kg</span><b id="sil">–</b></div>
+      <div class="rw"><span>Petrol, 1 L</span><b id="pet">–</b></div>
+      <div class="rw"><span>Diesel, 1 L</span><b id="die">–</b></div>
+      <div class="cv"><label for="qty" class="lab" style="color:var(--bd)">Gold converter</label>
+        <div class="row"><input id="qty" type="number" min="0" value="10" aria-label="Amount"><select id="unit" aria-label="Unit"><option value="1">gram</option><option value="11.6638">tola</option><option value="1000">kg</option></select></div>
+        <div class="o" id="cvo">–</div></div>
+    </div>
+  </div>
+  <div class="pn" id="p1" role="tabpanel" aria-labelledby="t1" hidden>
+    <div class="pl">
+      <div class="fld"><label for="age">Age</label><input id="age" type="number" min="1" max="100" value="34"></div>
+      <div class="fld"><label for="inc">Yearly family income</label><select id="inc"><option value="1">Below ₹1 lakh</option><option value="2" selected>₹1 to 3 lakh</option><option value="3">₹3 to 8 lakh</option><option value="4">Above ₹8 lakh</option></select></div>
+      <div class="fld"><label for="occ">Occupation</label><select id="occ"><option value="farmer">Farmer</option><option value="woman">Woman entrepreneur</option><option value="student">Student</option><option value="worker" selected>Worker or self-employed</option></select></div>
+      <div class="fld"><label for="st">State</label><select id="st"><option>Gujarat</option><option>Maharashtra</option><option>Rajasthan</option></select></div>
+    </div>
+    <div class="pr" aria-live="polite"><div id="out"></div><p class="cnt" id="cnt"></p></div>
+  </div>
+  <div class="pn" id="p2" role="tabpanel" aria-labelledby="t2" hidden>
+    <div class="pl">
+      <div class="dl" id="dl"></div>
+      <div class="fld" style="margin-top:18px"><label for="nm">Your name</label><input id="nm" type="text" value="Ramesh Patel"></div>
+      <div class="fld"><label for="ct">Your city</label><input id="ct" type="text" value="Ahmedabad"></div>
+    </div>
+    <div class="pr"><div class="sheet" id="sheet"></div></div>
+  </div>
+</div>
+</div>
+</div></div>
+
+<section style="padding-top:0"><div class="in">
+  <div class="sh"><h2>Built to be believed</h2></div>
+  <div class="three">
+    <div><h3>Every fact has a source</h3><p>Scheme pages link to the official government page, so you can check before you act.</p></div>
+    <div><h3>Every page shows its date</h3><p>Rates show when they were updated. Schemes show when they were last verified.</p></div>
+    <div><h3>Plain words, three languages</h3><p>English, Gujarati and Hindi, written the way people speak, not the way forms read.</p></div>
+  </div>
+</div></section>
+
+<section class="lite" id="how"><div class="in">
+  <div class="sh"><h2>One visit does all three</h2><p>The tools are linked, so you never start from zero.</p></div>
+  <div class="steps">
+    <div><div class="n">1</div><h3>Check a rate</h3><p>You come for the gold price. A prompt asks if you want to see schemes for your state.</p></div>
+    <div><div class="n">2</div><h3>Find a scheme</h3><p>Four answers give you a list. Each shows the documents you need to keep ready.</p></div>
+    <div><div class="n">3</div><h3>Draft the paper</h3><p>Your details are already filled in. Preview, download and print.</p></div>
+  </div>
+</div></section>
+
+<section id="cities"><div class="in">
+  <div class="sh"><h2>Rates in every city</h2><p>Each city gets its own page, with a month of history and a converter.</p></div>
+  <div class="tw"><table><thead><tr><th>City</th><th>Gold 24K, 10 g</th><th>Silver, 1 kg</th><th>Petrol, 1 L</th><th>Diesel, 1 L</th></tr></thead><tbody id="tb"></tbody></table></div>
+</div></section>
+
+<section class="lite"><div class="in">
+  <div class="sh"><h2>Speaks your language</h2></div>
+  <div class="spec" style="margin-top:clamp(28px,4vw,48px)">
+    <div><small>English</small>Gold, schemes and paperwork, in your language.</div>
+    <div><small>ગુજરાતી</small>સોનું, યોજનાઓ અને દસ્તાવેજ, તમારી ભાષામાં.</div>
+    <div><small>हिन्दी</small>सोना, योजनाएँ और दस्तावेज़, आपकी भाषा में।</div>
+  </div>
+</div></section>
+
+<section><div class="in end"><h2>Start with the rate you came for.</h2><a class="btn" href="#console">Open the console</a></div></section>
+<footer><div><strong>sathi.</strong><br>Working name. Rates and scheme details are samples in this concept.</div><div>About, Privacy, Disclaimer</div></footer>
+
+<script>
+(function(){
+var R={Ahmedabad:[74210,68020,92400,94.5,90.1],Surat:[74180,67990,92350,94.7,90.3],Rajkot:[74240,68050,92450,94.6,90.2],Vadodara:[74200,68010,92380,94.4,90.0],Mumbai:[74320,68120,92600,103.5,90.0],Delhi:[74150,67960,92300,94.7,87.6]};
+var fm=function(n){return '₹'+Math.round(n).toLocaleString('en-IN')},fl=function(n){return '₹'+n.toFixed(2)};
+var now=new Date();dt.textContent='· '+now.toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'});
+city.innerHTML=Object.keys(R).map(function(c){return '<option>'+c+'</option>'}).join('');
+function spark(base){var pts=[],i,v,min=1e9,max=-1e9;for(i=0;i<30;i++){v=base-900+i*30+Math.sin(i*1.3+base%7)*140+Math.cos(i*.7)*90;pts.push(v);min=Math.min(min,v);max=Math.max(max,v)}
+ var d=pts.map(function(y,i){return (i?'L':'M')+(i*400/29).toFixed(1)+' '+(88-(y-min)/(max-min)*76).toFixed(1)}).join(' ');sl.setAttribute('d',d);sa.setAttribute('d',d+' L400 96 L0 96Z')}
+function cvt(){var r=R[city.value];cvo.textContent=fm(r[0]/10*(+qty.value||0)*(+unit.value))}
+function setCity(c,anim){var r=R[c];g22.textContent=fm(r[1]);sil.textContent=fm(r[2]);pet.textContent=fl(r[3]);die.textContent=fl(r[4]);spark(r[0]);cvt();
+ if(anim&&!matchMedia('(prefers-reduced-motion:reduce)').matches){var t0=performance.now();(function f(t){var k=Math.min(1,(t-t0)/800);g24.textContent=fm(r[0]*(1-Math.pow(1-k,3)));if(k<1)requestAnimationFrame(f)})(t0)}else g24.textContent=fm(r[0])}
+city.addEventListener('change',function(){setCity(city.value)});qty.addEventListener('input',cvt);unit.addEventListener('change',cvt);setCity('Ahmedabad',true);
+tb.innerHTML=Object.keys(R).map(function(c){var r=R[c];return '<tr><td>'+c+'</td><td class="g">'+fm(r[0])+'</td><td>'+fm(r[2])+'</td><td>'+fl(r[3])+'</td><td>'+fl(r[4])+'</td></tr>'}).join('');
+var tabs=[t0,t1,t2],pns=[p0,p1,p2];
+function show(i){tabs.forEach(function(t,j){t.setAttribute('aria-selected',i===j);pns[j].hidden=i!==j})}
+tabs.forEach(function(t,i){t.addEventListener('click',function(){show(i)});t.addEventListener('keydown',function(e){var k=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0;if(k){var n=(i+k+3)%3;show(n);tabs[n].focus()}})});
+document.querySelectorAll('nav a[href="#console"]').forEach(function(a,i){a.addEventListener('click',function(){show(i)})});
+var S=[
+{n:'PM Kisan Samman Nidhi',g:'₹6,000 a year. Keep ready: Aadhaar, land record, passbook.',t:function(a){return a.occ==='farmer'}},
+{n:'Mudra Loan',g:'Loan up to ₹10 lakh, no collateral. Keep ready: Aadhaar, PAN, business plan.',t:function(a){return a.occ==='worker'||a.occ==='woman'}},
+{n:'Mahila Udyam support',g:'Credit and training to start a business. Keep ready: Aadhaar, income affidavit.',t:function(a){return a.occ==='woman'}},
+{n:'Post-matric scholarship',g:'Fee support for the course. Keep ready: income certificate, marksheet.',t:function(a){return a.occ==='student'&&a.inc<=3}},
+{n:'Ayushman Bharat PM-JAY',g:'Health cover up to ₹5 lakh a family. Keep ready: Aadhaar, ration card.',t:function(a){return a.inc<=2}},
+{n:'PM Jan Dhan account',g:'Zero-balance account with accident cover. Keep ready: Aadhaar, photo.',t:function(){return true}}];
+function render(){var a={occ:occ.value,inc:+inc.value,age:+age.value};var m=S.filter(function(s){return s.t(a)});
+out.innerHTML=m.map(function(s){return '<div class="hit"><h3>'+s.n+'</h3><i>Likely</i><p>'+s.g+'</p></div>'}).join('');
+cnt.textContent=m.length+' schemes may fit you in '+st.value+'. Sample matches.'}
+['age','inc','occ','st'].forEach(function(i){document.getElementById(i).addEventListener('input',render)});render();
+var D=[
+{n:'RTI application',p:'Free',h:'To the Public Information Officer',b:function(n,c,d){return 'Under the Right to Information Act, 2005, I, <mark>'+n+'</mark> of <mark>'+c+'</mark>, request the status of my road repair application filed on <mark>12 October 2026</mark>.'},s:function(n,c){return n+', '+c}},
+{n:'Rent agreement',p:'Premium',h:'Rent agreement for 11 months',b:function(n,c,d){return 'This agreement is made on <mark>'+d+'</mark> at <mark>'+c+'</mark> between the owner and <mark>'+n+'</mark> (tenant). Monthly rent is <mark>₹14,000</mark> with a deposit of <mark>₹42,000</mark>.'},s:function(){return 'Print on stamp paper. Both parties sign.'}},
+{n:'Consumer complaint',p:'Free',h:'Complaint for a refused refund',b:function(n,c,d){return 'I, <mark>'+n+'</mark> of <mark>'+c+'</mark>, bought a <mark>washing machine</mark> for <mark>₹28,500</mark>. It failed within a week and the seller refused a refund. I request a full refund.'},s:function(n,c){return n+', '+c}}];
+var cur=0;
+function dl(){document.getElementById('dl').innerHTML=D.map(function(d,i){return '<button aria-pressed="'+(i===cur)+'" data-i="'+i+'">'+d.n+'<small>'+d.p+'</small></button>'}).join('');pv()}
+function pv(){var d=D[cur],n=nm.value||'Your name',c=ct.value||'Your city';sheet.innerHTML='<h3>'+d.h+'</h3><div>'+d.b(esc(n),esc(c),now.toLocaleDateString('en-IN',{day:'numeric',month:'long',year:'numeric'}))+'</div><div class="sg">'+esc(d.s(n,c))+'</div>'}
+function esc(x){return x.replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+document.getElementById('dl').addEventListener('click',function(e){var b=e.target.closest('button');if(b){cur=+b.dataset.i;dl()}});nm.addEventListener('input',pv);ct.addEventListener('input',pv);dl();
+var T={en:['Rates, schemes and paperwork. Sorted.','Check today’s gold and fuel rates, find the schemes you qualify for, and draft the document you need. Free, in your language.'],gu:['ભાવ, યોજનાઓ અને દસ્તાવેજ. બધું એક જગ્યાએ.','આજના સોના અને ઇંધણના ભાવ જુઓ, તમને લાગુ પડતી યોજનાઓ શોધો અને જરૂરી દસ્તાવેજ તૈયાર કરો.'],hi:['भाव, योजनाएँ और दस्तावेज़। सब एक जगह।','आज के सोने और ईंधन के भाव देखें, अपने लिए योजनाएँ खोजें और ज़रूरी दस्तावेज़ बनाएँ।']};
+document.querySelectorAll('.lang button').forEach(function(b){b.addEventListener('click',function(){document.querySelectorAll('.lang button').forEach(function(x){x.setAttribute('aria-pressed',x===b)});var v=T[b.dataset.l];h1.textContent=v[0];lead.textContent=v[1];document.documentElement.lang=b.dataset.l})});
+})();
+</script>
+</body>
+</html>

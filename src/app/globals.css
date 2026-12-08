@@ -1,0 +1,1094 @@
+@import "tailwindcss";
+
+:root {
+  color-scheme: light;
+  --g: #1f2226;
+  --g0: #14161a;
+  --g2: #2b2f35;
+  --b: #ede8dd;
+  --b2: #ddd7c9;
+  --bd: #b4afa3;
+  --o: #ff5a1f;
+  --od: #c73a05;
+  --ok: #2e7d4f;
+  --px: clamp(20px, 5vw, 72px);
+  --ld: rgba(237, 232, 221, 0.16);
+  --ll: rgba(31, 34, 38, 0.16);
+  --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+  box-sizing: border-box;
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+html {
+  scroll-padding-top: env(safe-area-inset-top, 0px);
+  scroll-behavior: smooth;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: inherit;
+}
+
+body {
+  margin: 0;
+  overflow-x: clip;
+  background: var(--g);
+  color: var(--b);
+  font: 400 17px/1.6 var(--font-body), "Hind Vadodara", "Noto Sans Gujarati", "Noto Sans Devanagari", system-ui, sans-serif;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--font-display), "Archivo", "Noto Sans Gujarati", "Noto Sans Devanagari", system-ui, sans-serif;
+  font-stretch: 118%;
+  font-weight: 800;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  margin: 0;
+}
+
+a {
+  color: inherit;
+  cursor: pointer;
+}
+
+button,
+[role="tab"],
+[role="button"],
+select,
+input[type="submit"],
+summary {
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: not-allowed;
+  opacity: 0.65;
+}
+
+input[type="text"],
+input[type="email"],
+input[type="number"],
+input[type="password"],
+input[type="tel"],
+input[type="search"],
+textarea {
+  cursor: text;
+}
+
+:focus-visible {
+  outline: 3px solid var(--o);
+  outline-offset: 2px;
+}
+
+.in {
+  padding-inline: var(--px);
+}
+
+/* Header */
+.bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+  padding: 18px var(--px);
+}
+
+.logo {
+  font: 800 26px var(--font-display), "Archivo", sans-serif;
+  font-stretch: 125%;
+  text-decoration: none;
+  letter-spacing: -0.03em;
+}
+
+.logo b {
+  color: var(--o);
+}
+
+.bar nav {
+  display: flex;
+  gap: 30px;
+  flex-wrap: wrap;
+  color: var(--bd);
+}
+
+.bar nav a {
+  text-decoration: none;
+  font-weight: 500;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+}
+
+.bar nav a:hover {
+  color: var(--b);
+}
+
+.right {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.lang {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.lang a {
+  border: 0;
+  background: none;
+  color: var(--bd);
+  font: inherit;
+  font-size: 15px;
+  padding: 6px 8px;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  text-decoration: none;
+}
+
+.lang a[aria-current="true"] {
+  color: var(--b);
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-color: var(--o);
+  text-underline-offset: 6px;
+  text-decoration-thickness: 2px;
+}
+
+/* Buttons */
+.btn {
+  border: 0;
+  border-radius: 6px;
+  background: var(--o);
+  color: var(--g);
+  font: 600 16px var(--font-body), "Hind Vadodara", sans-serif;
+  padding: 12px 24px;
+  min-height: 44px;
+  cursor: pointer;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.2s var(--ease), background 0.2s;
+}
+
+.btn:hover {
+  background: #ff7a47;
+  transform: translateY(-2px);
+}
+
+.btn.ghost {
+  background: none;
+  color: var(--b);
+  box-shadow: inset 0 0 0 1.5px var(--ld);
+}
+
+.btn.ghost:hover {
+  box-shadow: inset 0 0 0 1.5px var(--b);
+  background: none;
+}
+
+/* Hero */
+.hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+  gap: clamp(24px, 5vw, 80px);
+  align-items: end;
+  padding-block: clamp(36px, 6vw, 84px) clamp(32px, 4vw, 52px);
+}
+
+.hero h1 {
+  font-size: clamp(40px, 7vw, 108px);
+}
+
+.wheel {
+  display: inline-block;
+  height: 1.14em;
+  overflow: hidden;
+  vertical-align: bottom;
+  color: var(--o);
+}
+
+.wheel div {
+  animation: wh 9s cubic-bezier(0.7, 0, 0.2, 1) infinite;
+}
+
+.wheel b {
+  display: block;
+  height: 1.14em;
+  line-height: 1.14;
+}
+
+@keyframes wh {
+  0%, 26% { transform: translateY(0); }
+  33%, 59% { transform: translateY(-1.14em); }
+  66%, 92% { transform: translateY(-2.28em); }
+  100% { transform: translateY(-3.42em); }
+}
+
+.mask {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.08em;
+  margin-bottom: -0.08em;
+}
+
+.mask > span {
+  display: block;
+  transform: translateY(105%);
+  animation: up 0.9s var(--ease) forwards;
+  animation-delay: var(--w, 0s);
+}
+
+@keyframes up {
+  to { transform: none; }
+}
+
+.hero p {
+  margin: 0 0 22px;
+  color: var(--bd);
+  font-size: 19px;
+  max-width: 40ch;
+}
+
+.acts {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+/* Petrol-pump odometer */
+.pump {
+  background: #191c20;
+  border: 1px solid var(--ld);
+  border-radius: 14px;
+  padding: clamp(18px, 3vw, 36px);
+  margin-bottom: clamp(60px, 9vw, 120px);
+}
+
+.pt {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  color: var(--bd);
+  font-size: 15px;
+}
+
+.pt b {
+  color: var(--b);
+  font-weight: 600;
+}
+
+.mt {
+  display: flex;
+  align-items: center;
+  gap: 0.05em;
+  font: 800 var(--fs) / 1 var(--font-meter), "Big Shoulders", var(--font-display), "Archivo", sans-serif;
+  margin: clamp(14px, 2vw, 26px) 0;
+}
+
+.mt.big {
+  --fs: clamp(60px, 12.5vw, 190px);
+  justify-content: flex-start;
+}
+
+.mt.sm {
+  --fs: 34px;
+  margin: 6px 0 0;
+}
+
+.c {
+  display: block;
+  width: 0.62em;
+  height: 1.1em;
+  overflow: hidden;
+  background: var(--g0);
+  border-radius: 0.07em;
+  position: relative;
+  box-shadow: inset 0 0 0 1px rgba(237, 232, 221, 0.09);
+}
+
+.c::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(rgba(0, 0, 0, 0.5), transparent 26%, transparent 74%, rgba(0, 0, 0, 0.5));
+  pointer-events: none;
+}
+
+.c i {
+  display: block;
+  font-style: normal;
+  transition: transform 1.4s var(--ease);
+  transform: translateY(calc(var(--d) * -1.1em));
+}
+
+.c i span {
+  display: block;
+  height: 1.1em;
+  line-height: 1.1em;
+  text-align: center;
+}
+
+.s {
+  display: block;
+  width: 0.34em;
+  text-align: center;
+  line-height: 1.1em;
+  color: var(--bd);
+}
+
+.s.r {
+  color: var(--o);
+  width: 0.56em;
+}
+
+.chips {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.chips button {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid var(--ld);
+  background: none;
+  color: var(--bd);
+  border-radius: 6px;
+  font: 500 16px var(--font-body), "Hind Vadodara", sans-serif;
+  padding: 8px 16px;
+  min-height: 44px;
+  cursor: pointer;
+  transition: color 0.2s, border-color 0.2s;
+}
+
+.chips button:hover {
+  color: var(--b);
+  border-color: var(--bd);
+}
+
+.chips button[aria-pressed="true"] {
+  background: var(--b);
+  color: var(--g);
+  border-color: var(--b);
+}
+
+.chips button.auto::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  height: 3px;
+  background: var(--o);
+  animation: fill 5s linear forwards;
+}
+
+@keyframes fill {
+  from { width: 0; }
+  to { width: 100%; }
+}
+
+.mini {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 20px;
+  margin-top: clamp(24px, 3vw, 40px);
+  padding-top: 22px;
+  border-top: 1px solid var(--ld);
+}
+
+.mini span {
+  color: var(--bd);
+  font-size: 15px;
+}
+
+/* Bone sections */
+.lite {
+  background: var(--b);
+  color: var(--g);
+}
+
+.sec {
+  padding-block: clamp(72px, 10vw, 140px);
+}
+
+.sh h2 {
+  font-size: clamp(32px, 5vw, 72px);
+  max-width: 15ch;
+}
+
+.sh p {
+  margin: 18px 0 0;
+  color: var(--bd);
+  max-width: 48ch;
+  font-size: 18px;
+}
+
+.lite .sh p {
+  color: #55575a;
+}
+
+/* Scroll story */
+.story {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+  gap: clamp(24px, 6vw, 100px);
+  margin-top: clamp(24px, 4vw, 56px);
+}
+
+.step {
+  min-height: 78vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding-block: 40px;
+}
+
+.step .n {
+  font: 800 clamp(64px, 8vw, 120px) / 1 var(--font-display), "Archivo", sans-serif;
+  font-stretch: 125%;
+  color: var(--od);
+  margin-bottom: 14px;
+}
+
+.step h3 {
+  font-size: clamp(28px, 3.4vw, 46px);
+  margin-bottom: 14px;
+}
+
+.step p {
+  margin: 0;
+  color: #55575a;
+  max-width: 40ch;
+  font-size: 18px;
+}
+
+.stagecol {
+  position: relative;
+}
+
+.stage {
+  position: sticky;
+  top: max(90px, calc(50vh - 280px));
+  height: min(560px, 74vh);
+}
+
+.dev {
+  background: var(--g);
+  color: var(--b);
+  border-radius: 16px;
+  box-shadow: 0 40px 70px -40px rgba(31, 34, 38, 0.8);
+  overflow: hidden;
+  position: relative;
+  height: 100%;
+}
+
+.pane {
+  padding: clamp(22px, 3vw, 40px);
+}
+
+.stage .pane {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transform: translateY(14px);
+  transition: opacity 0.5s, transform 0.6s var(--ease);
+  pointer-events: none;
+}
+
+.stage .pane.on {
+  opacity: 1;
+  transform: none;
+}
+
+.inl {
+  display: none;
+  margin-top: 28px;
+}
+
+.ph {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 14px;
+  color: var(--bd);
+  font-size: 15px;
+}
+
+.ph b {
+  color: var(--b);
+  font: 800 20px var(--font-display), "Archivo", sans-serif;
+  font-stretch: 112%;
+}
+
+.r1,
+.fr,
+.sc {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--ld);
+  opacity: 0;
+}
+
+.r1 span,
+.fr span {
+  color: var(--bd);
+}
+
+.r1 b {
+  font: 800 26px var(--font-display), "Archivo", sans-serif;
+  font-stretch: 112%;
+  font-variant-numeric: tabular-nums;
+}
+
+.fr em {
+  font: 800 20px var(--font-display), "Archivo", sans-serif;
+  font-stretch: 112%;
+  font-style: normal;
+  display: inline-block;
+  clip-path: inset(0 100% 0 0);
+}
+
+.sc > span:first-child {
+  font: 700 18px var(--font-display), "Archivo", sans-serif;
+  font-stretch: 108%;
+}
+
+.on .r1,
+.on .fr,
+.on .sc {
+  animation: sl 0.55s var(--ease) forwards;
+  animation-delay: var(--d, 0s);
+}
+
+@keyframes sl {
+  from { opacity: 0; transform: translateX(-14px); }
+  to { opacity: 1; transform: none; }
+}
+
+.on .fr em {
+  animation: wp 0.7s steps(12) forwards;
+  animation-delay: calc(var(--d, 0s) + 0.25s);
+}
+
+@keyframes wp {
+  to { clip-path: inset(0); }
+}
+
+.dr {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+}
+
+.on .dr {
+  animation: dw 1.8s ease-out 0.4s forwards;
+}
+
+@keyframes dw {
+  to { stroke-dashoffset: 0; }
+}
+
+.stp {
+  display: inline-block;
+  border: 2.5px solid var(--o);
+  color: var(--o);
+  padding: 1px 10px;
+  border-radius: 4px;
+  font: 800 14px var(--font-display), "Archivo", sans-serif;
+  font-stretch: 112%;
+  letter-spacing: 0.06em;
+  opacity: 0;
+}
+
+.stp.static {
+  opacity: 1;
+  transform: rotate(-4deg);
+}
+
+.on .stp {
+  animation: th 0.5s cubic-bezier(0.2, 1.5, 0.4, 1) forwards;
+  animation-delay: var(--d, 0s);
+}
+
+@keyframes th {
+  from { opacity: 0; transform: rotate(-20deg) scale(2.2); }
+  to { opacity: 1; transform: rotate(-6deg) scale(1); }
+}
+
+/* Paper sheet */
+.pp {
+  background: #f4f0e6;
+  color: var(--g);
+  border-radius: 4px;
+  padding: 28px 28px 28px 54px;
+  position: relative;
+  font: 400 16.5px / 2 Georgia, "Noto Serif Gujarati", serif;
+  margin-top: 6px;
+}
+
+.pp::before {
+  content: "";
+  position: absolute;
+  left: 36px;
+  top: 0;
+  bottom: 0;
+  border-left: 1.5px solid #f0b096;
+}
+
+.pp h4 {
+  font-size: 18px;
+  margin-bottom: 8px;
+  font-stretch: 112%;
+}
+
+.pp mark {
+  background: linear-gradient(transparent 56%, #ffc3a5 56%);
+  color: var(--g);
+}
+
+.ln {
+  display: block;
+  clip-path: inset(0 100% 0 0);
+}
+
+.on .ln {
+  animation: wp 1.1s steps(28) forwards;
+  animation-delay: var(--d, 0s);
+}
+
+.stp.big {
+  position: absolute;
+  right: 22px;
+  bottom: 18px;
+  font-size: 22px;
+  padding: 6px 16px;
+  border-width: 3.5px;
+  border-radius: 50px;
+}
+
+.nt {
+  margin: 14px 0 0;
+  color: var(--bd);
+  font-size: 14px;
+}
+
+/* Tables */
+.tw {
+  overflow-x: auto;
+  margin-top: clamp(32px, 4vw, 56px);
+}
+
+.tw table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 640px;
+}
+
+.tw th,
+.tw td {
+  text-align: right;
+  padding: 18px 0;
+  border-bottom: 1px solid var(--ld);
+  transition: background 0.2s;
+}
+
+.tw th {
+  font-weight: 500;
+  color: var(--bd);
+  font-size: 15px;
+}
+
+.tw th:first-child,
+.tw td:first-child {
+  text-align: left;
+}
+
+.tw td {
+  font-size: 20px;
+  font-variant-numeric: tabular-nums;
+}
+
+.tw td:first-child {
+  font: 800 24px var(--font-display), "Archivo", sans-serif;
+  font-stretch: 112%;
+}
+
+.tw td.g {
+  color: var(--o);
+  font-weight: 600;
+}
+
+.tw tbody tr:hover td {
+  background: rgba(237, 232, 221, 0.06);
+}
+
+/* Language specimen */
+.spec div {
+  padding: 26px 0;
+  border-top: 1px solid var(--ll);
+  font: 800 clamp(28px, 4.6vw, 64px) / 1.15 var(--font-display), "Archivo", "Noto Sans Gujarati", "Noto Sans Devanagari", sans-serif;
+  font-stretch: 112%;
+  letter-spacing: -0.02em;
+  transition: padding-left 0.4s var(--ease);
+}
+
+.spec div:hover {
+  padding-left: 16px;
+}
+
+.spec div:last-child {
+  border-bottom: 1px solid var(--ll);
+}
+
+.spec small {
+  display: block;
+  font: 500 15px var(--font-body), "Hind Vadodara", sans-serif;
+  color: #6b6d70;
+  letter-spacing: 0;
+  margin-bottom: 4px;
+}
+
+/* Closing + Watermark + Footer */
+.end {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 30px;
+  flex-wrap: wrap;
+}
+
+.end h2 {
+  font-size: clamp(38px, 7vw, 104px);
+  max-width: 12ch;
+}
+
+.end .btn {
+  font-size: 19px;
+  padding: 16px 34px;
+}
+
+.wm {
+  font: 800 clamp(110px, 27vw, 430px) / 0.78 var(--font-display), "Archivo", sans-serif;
+  font-stretch: 125%;
+  letter-spacing: -0.06em;
+  color: var(--b);
+  padding-inline: var(--px);
+  white-space: nowrap;
+  overflow: hidden;
+  margin-top: clamp(40px, 6vw, 90px);
+  user-select: none;
+}
+
+.wm b {
+  color: var(--o);
+}
+
+.site-footer {
+  display: flex;
+  justify-content: space-between;
+  gap: 24px;
+  flex-wrap: wrap;
+  padding: 24px var(--px) 30px;
+  border-top: 1px solid var(--ld);
+  color: var(--bd);
+  font-size: 15px;
+}
+
+/* Subpage shared form/panel helpers */
+.panel-bone {
+  background: var(--b);
+  color: var(--g);
+  border-radius: 14px;
+  padding: clamp(20px, 3vw, 36px);
+}
+
+.panel-dark {
+  background: #191c20;
+  color: var(--b);
+  border: 1px solid var(--ld);
+  border-radius: 14px;
+  padding: clamp(20px, 3vw, 36px);
+}
+
+.fld {
+  margin-bottom: 16px;
+}
+
+.fld label {
+  display: block;
+  font-size: 14px;
+  color: var(--g);
+  margin-bottom: 6px;
+  font-weight: 600;
+}
+
+input:not([type="hidden"]):not([type="checkbox"]):not([type="radio"]):not([type="submit"]),
+select,
+textarea {
+  display: block;
+  background-color: #ffffff;
+  color: var(--g);
+  border: 1.5px solid rgba(31, 34, 38, 0.32);
+  border-radius: 6px;
+  padding: 10px 14px;
+  min-width: 0;
+  width: 100%;
+  min-height: 46px;
+  font: 500 16px/1.4 var(--font-body), "Hind Vadodara", sans-serif;
+  box-shadow: 0 1px 2px rgba(31, 34, 38, 0.05);
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+select {
+  appearance: none;
+  -webkit-appearance: none;
+  padding-right: 38px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%231F2226' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 12px center;
+  background-size: 15px 15px;
+  text-overflow: ellipsis;
+}
+
+select:disabled {
+  background-color: #f4f0e6;
+  color: #55575a;
+  opacity: 1;
+}
+
+input:hover:not(:disabled),
+select:hover:not(:disabled),
+textarea:hover:not(:disabled) {
+  border-color: rgba(31, 34, 38, 0.65);
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  border-color: var(--o);
+  box-shadow: 0 0 0 3px rgba(255, 90, 31, 0.22);
+  outline: none;
+}
+
+/* Fancy animated custom cursor (desktop fine pointer only) */
+.has-custom-cursor,
+.has-custom-cursor * {
+  cursor: none !important;
+}
+
+.sc-dot,
+.sc-ring {
+  position: fixed;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+  z-index: 9999;
+  will-change: transform;
+}
+
+.sc-dot {
+  width: 8px;
+  height: 8px;
+  margin-left: -4px;
+  margin-top: -4px;
+  border-radius: 9999px;
+  background: var(--o);
+}
+
+.sc-ring {
+  width: 34px;
+  height: 34px;
+  margin-left: -17px;
+  margin-top: -17px;
+  border-radius: 9999px;
+  border: 2px solid var(--o);
+  background: rgba(255, 90, 31, 0.08);
+  transition: width 0.2s var(--ease), height 0.2s var(--ease), margin 0.2s var(--ease), background 0.2s, border-color 0.2s, border-radius 0.2s;
+}
+
+.sc-ring.is-hover {
+  width: 50px;
+  height: 50px;
+  margin-left: -25px;
+  margin-top: -25px;
+  background: rgba(255, 90, 31, 0.16);
+  border-color: #ff7a47;
+}
+
+.sc-ring.is-text {
+  width: 4px;
+  height: 26px;
+  margin-left: -2px;
+  margin-top: -13px;
+  border-radius: 2px;
+  background: var(--o);
+  border-color: transparent;
+}
+
+.sc-ring.is-down {
+  width: 24px;
+  height: 24px;
+  margin-left: -12px;
+  margin-top: -12px;
+  background: rgba(255, 90, 31, 0.28);
+}
+
+.fld input::placeholder,
+.fld textarea::placeholder {
+  color: #6b6d70;
+  opacity: 1;
+}
+
+.fld input:focus,
+.fld select:focus,
+.fld textarea:focus,
+.cv input:focus,
+.cv select:focus {
+  border-color: var(--o);
+  box-shadow: 0 0 0 3px rgba(255, 90, 31, 0.22);
+  outline: none;
+}
+
+.cv {
+  background: var(--g);
+  color: var(--b);
+  border-radius: 12px;
+  padding: 20px;
+}
+
+.cv .row {
+  display: flex;
+  gap: 10px;
+  margin-top: 8px;
+}
+
+.cv input,
+.cv select {
+  background: #fff;
+  color: var(--g);
+  border: 0;
+  border-radius: 6px;
+  padding: 10px 12px;
+  min-width: 0;
+  width: 100%;
+  min-height: 44px;
+  font: 500 17px var(--font-body), "Hind Vadodara", sans-serif;
+}
+
+.cv .o {
+  font: 800 34px var(--font-meter), "Big Shoulders", var(--font-display), sans-serif;
+  color: var(--o);
+  margin-top: 12px;
+}
+
+/* Tabs for Account & Console */
+.tabs {
+  display: flex;
+  border-bottom: 1px solid var(--ll);
+  overflow-x: auto;
+}
+
+.tabs button {
+  flex: 1 1 0;
+  min-width: 120px;
+  min-height: 44px;
+  border: 0;
+  background: none;
+  color: #6b6d70;
+  font: 700 16px var(--font-display), "Archivo", sans-serif;
+  font-stretch: 112%;
+  padding: 16px 24px;
+  cursor: pointer;
+  border-bottom: 3px solid transparent;
+  margin-bottom: -1px;
+  white-space: nowrap;
+}
+
+.tabs button[aria-selected="true"] {
+  color: var(--g);
+  border-bottom-color: var(--o);
+}
+
+/* Scroll reveal */
+.rv {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.8s, transform 0.9s var(--ease);
+}
+
+.rv.in {
+  opacity: 1;
+  transform: none;
+}
+
+@media (max-width: 900px) {
+  .bar nav {
+    display: none;
+  }
+  .hero,
+  .story {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .stagecol {
+    display: none;
+  }
+  .inl {
+    display: block;
+  }
+  .step {
+    min-height: 0;
+    padding-block: 44px;
+  }
+  .mini {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .mt.sm {
+    --fs: 30px;
+  }
+  .mt.big {
+    --fs: clamp(52px, 17vw, 110px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    transition: none !important;
+  }
+  .mask > span {
+    transform: none;
+  }
+  .r1,
+  .fr,
+  .sc,
+  .stp {
+    opacity: 1;
+  }
+  .fr em,
+  .ln {
+    clip-path: none;
+  }
+  .dr {
+    stroke-dashoffset: 0;
+  }
+  .rv {
+    opacity: 1;
+    transform: none;
+  }
+  .stage .pane {
+    transform: none;
+  }
+}

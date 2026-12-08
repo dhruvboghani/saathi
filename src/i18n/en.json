@@ -1,0 +1,138 @@
+{
+  "meta": {
+    "siteName": "sathi",
+    "homeTitle": "Sathi – Rates, schemes and paperwork, sorted",
+    "homeDescription": "Check today's gold and fuel rates, find the schemes you likely qualify for, and draft the document you need. Free, in English, Gujarati and Hindi."
+  },
+  "nav": {
+    "rates": "Rates",
+    "schemes": "Schemes",
+    "documents": "Documents",
+    "cities": "Cities",
+    "account": "Account",
+    "openSathi": "Open Sathi",
+    "skipToContent": "Skip to main content",
+    "languageLabel": "Language"
+  },
+  "hero": {
+    "headline": "Rates, schemes and paperwork. Sorted.",
+    "lead": "Check today’s gold and fuel rates, find the schemes you qualify for, and draft the document you need. Free, in your language.",
+    "tryIt": "Try it now",
+    "howItWorks": "How it works"
+  },
+  "console": {
+    "tabs": {
+      "rates": "Rates",
+      "schemes": "Schemes",
+      "documents": "Documents"
+    },
+    "rates": {
+      "cityLabel": "City",
+      "gold24kSub": "Gold 24K, per 10 g",
+      "todayChange": "▲ ₹180 today",
+      "sparkNote": "Last 30 days. Sample figures for the design.",
+      "gold22k": "Gold 22K, 10 g",
+      "silver": "Silver, 1 kg",
+      "petrol": "Petrol, 1 L",
+      "diesel": "Diesel, 1 L",
+      "converterLabel": "Gold converter",
+      "amountLabel": "Amount",
+      "unitLabel": "Unit",
+      "units": {
+        "gram": "gram",
+        "tola": "tola",
+        "kg": "kg"
+      }
+    },
+    "schemes": {
+      "ageLabel": "Age",
+      "incomeLabel": "Yearly family income",
+      "incomeBands": [
+        "Below ₹1 lakh",
+        "₹1 to 3 lakh",
+        "₹3 to 8 lakh",
+        "Above ₹8 lakh"
+      ],
+      "occupationLabel": "Occupation",
+      "occupations": {
+        "farmer": "Farmer",
+        "woman": "Woman entrepreneur",
+        "student": "Student",
+        "worker": "Worker or self-employed"
+      },
+      "stateLabel": "State",
+      "likelyBadge": "Likely",
+      "countSuffix": "Sample matches."
+    },
+    "documents": {
+      "nameLabel": "Your name",
+      "cityLabel": "Your city",
+      "freeLabel": "Free",
+      "premiumLabel": "Premium",
+      "openFull": "Open full drafter →"
+    }
+  },
+  "believed": {
+    "heading": "Built to be believed",
+    "items": [
+      {
+        "title": "Every fact has a source",
+        "body": "Scheme pages link to the official government page, so you can check before you act."
+      },
+      {
+        "title": "Every page shows its date",
+        "body": "Rates show when they were updated. Schemes show when they were last verified."
+      },
+      {
+        "title": "Plain words, three languages",
+        "body": "English, Gujarati and Hindi, written the way people speak, not the way forms read."
+      }
+    ]
+  },
+  "how": {
+    "heading": "One visit does all three",
+    "subheading": "The tools are linked, so you never start from zero.",
+    "steps": [
+      {
+        "num": "1",
+        "title": "Check a rate",
+        "body": "You come for the gold price. A prompt asks if you want to see schemes for your state."
+      },
+      {
+        "num": "2",
+        "title": "Find a scheme",
+        "body": "Four answers give you a list. Each shows the documents you need to keep ready."
+      },
+      {
+        "num": "3",
+        "title": "Draft the paper",
+        "body": "Your details are already filled in. Preview, download and print."
+      }
+    ]
+  },
+  "citiesSection": {
+    "heading": "Rates in every city",
+    "subheading": "Each city gets its own page, with a month of history and a converter.",
+    "cityCol": "City",
+    "goldCol": "Gold 24K, 10 g",
+    "silverCol": "Silver, 1 kg",
+    "petrolCol": "Petrol, 1 L",
+    "dieselCol": "Diesel, 1 L"
+  },
+  "speaks": {
+    "heading": "Speaks your language"
+  },
+  "closing": {
+    "heading": "Start with the rate you came for.",
+    "cta": "Open the console"
+  },
+  "footer": {
+    "note": "Working name. Rates and scheme details are samples in this concept.",
+    "about": "About",
+    "editorial": "Editorial Policy",
+    "corrections": "Corrections",
+    "privacy": "Privacy",
+    "disclaimer": "Disclaimer",
+    "contact": "Contact"
+  }
+}

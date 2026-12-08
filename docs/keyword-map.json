@@ -1,0 +1,12 @@
+[
+  { "query": "gold rate today ahmedabad", "language": "en", "intent": "transactional", "target": "/en/rates/gold/ahmedabad" },
+  { "query": "aaj no sona no bhav ahmedabad", "language": "hinglish", "intent": "transactional", "target": "/gu/rates/gold/ahmedabad" },
+  { "query": "અમદાવાદ સોનાનો ભાવ", "language": "gu", "intent": "transactional", "target": "/gu/rates/gold/ahmedabad" },
+  { "query": "अहमदाबाद सोने का भाव", "language": "hi", "intent": "transactional", "target": "/hi/rates/gold/ahmedabad" },
+  { "query": "petrol price today mumbai", "language": "en", "intent": "informational", "target": "/en/rates/petrol/mumbai" },
+  { "query": "government scheme eligibility checker india", "language": "en", "intent": "tool", "target": "/en/schemes" },
+  { "query": "sarkari yojana gujarat", "language": "hinglish", "intent": "informational", "target": "/gu/schemes" },
+  { "query": "pm kisan samman nidhi eligibility", "language": "en", "intent": "informational", "target": "/en/schemes/central/pm-kisan-samman-nidhi" },
+  { "query": "rti application format online", "language": "en", "intent": "tool", "target": "/en/documents/rti" },
+  { "query": "11 month rent agreement format pdf", "language": "en", "intent": "tool", "target": "/en/documents/rent-agreement" }
+]
