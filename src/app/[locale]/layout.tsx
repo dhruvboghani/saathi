@@ -17,6 +17,7 @@ export function generateStaticParams() {
   return LOCALES.map((locale) => ({ locale }));
 }
 
+
 export async function generateMetadata({
   params,
 }: {
