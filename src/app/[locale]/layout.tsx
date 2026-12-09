@@ -7,6 +7,7 @@ import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { SpeculationRules } from "@/components/SpeculationRules";
 import { CustomCursor } from "@/components/CustomCursor";
+import { ClarityScript } from "@/components/ClarityScript";
 
 export const viewport: Viewport = {
   themeColor: "#1F2226",
@@ -90,6 +91,7 @@ export default async function LocaleLayout({
         <div className="flex-1">{children}</div>
         <Footer locale={locale} dict={dict} />
         <CustomCursor />
+        <ClarityScript />
         <SpeculationRules />
       </body>
     </html>

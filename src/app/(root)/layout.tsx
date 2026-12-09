@@ -4,6 +4,7 @@ import { getFontVariables } from "@/lib/fonts";
 import { isLocale, DEFAULT_LOCALE } from "@/i18n";
 import { SpeculationRules } from "@/components/SpeculationRules";
 import { CustomCursor } from "@/components/CustomCursor";
+import { ClarityScript } from "@/components/ClarityScript";
 
 export const viewport: Viewport = {
   themeColor: "#1F2226",
@@ -70,6 +71,7 @@ export default function RootGroupLayout({
       <body className="min-h-screen flex flex-col antialiased">
         {children}
         <CustomCursor />
+        <ClarityScript />
         <SpeculationRules />
       </body>
     </html>
